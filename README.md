@@ -2,6 +2,8 @@
 
 A small native macOS player for [FIP](https://www.radiofrance.fr/fip) and all of its webradios, written in Rust.
 
+![fiπ playing FIP Cultes, with the station grid below](docs/screenshot.jpg)
+
 **Stations:** FIP, Cultes, Rock, Jazz, Groove, World, New, Reggae, Electro, Metal, Pop, Hip-Hop, French Songs (Sacré français !).
 
 ## Features
