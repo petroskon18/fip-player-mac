@@ -1,0 +1,27 @@
+[package]
+name = "fip_player"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ab_glyph = "0.2.32"
+eframe = "0.38.0"
+egui_extras = { version = "0.38.0", features = ["all_loaders"] }
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp"] }
+objc2 = "0.6"
+objc2-app-kit = "0.3.2"
+rodio = { version = "0.23.0", default-features = false, features = ["playback"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+souvlaki = "0.9.3"
+symphonia = { version = "0.6.1", features = ["mp3", "aac"] }
+tray-icon = "0.28.0"
+ureq = "3.6.0"
+
+[[bin]]
+name = "make_icon"
+path = "tools/make_icon.rs"
+
+[[bin]]
+name = "fip_player"
+path = "src/main.rs"

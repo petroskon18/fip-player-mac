@@ -1,0 +1,50 @@
+# fiπ
+
+A small native macOS player for [FIP](https://www.radiofrance.fr/fip) and all of its webradios, written in Rust.
+
+**Stations:** FIP, Cultes, Rock, Jazz, Groove, World, New, Reggae, Electro, Metal, Pop, Hip-Hop, French Songs (Sacré français !).
+
+## Features
+
+- Live now-playing info: cover, title, artist, album, label, genre, song progress and what's up next
+- Thumbnail grid of every station showing what's playing on it right now
+- Hi-fi AAC streams (192 kbps), falling back to 128 kbps MP3 automatically
+- macOS Now Playing / Control Center integration and media keys
+- **Menu bar mode**: hides the Dock icon and puts a π in the menu bar
+  - click it for a mini player (cover, controls, volume)
+  - right-click for a menu (play/pause, stations, open window, quit)
+- Keyboard: <kbd>Space</kbd> play/pause · <kbd>←</kbd>/<kbd>→</kbd> change station · <kbd>↑</kbd>/<kbd>↓</kbd> volume
+- Remembers your station, volume and menu bar mode
+
+## Build
+
+Requires a Rust toolchain (edition 2024) on macOS.
+
+```bash
+./bundle.sh                      # builds dist/fiπ.app (with icon)
+mv "dist/fiπ.app" /Applications/
+```
+
+Or just run it: `cargo run --release --bin fip_player`.
+
+`fip_player --selftest` connects to every station's stream and metadata and prints the results.
+
+## How it works
+
+- **Metadata:** Radio France's public livemeta endpoint, `https://api.radiofrance.fr/livemeta/live/{stationId}/fip_extended`, polled every 30 s and at the end of each song.
+- **Audio:** the Icecast stream is read over HTTP, decoded with [symphonia](https://github.com/pdeljanov/Symphonia) and played with [rodio](https://github.com/RustAudio/rodio).
+- **UI:** [egui / eframe](https://github.com/emilk/egui); menu bar icon via [tray-icon](https://github.com/tauri-apps/tray-icon); media keys via [souvlaki](https://github.com/Sinono3/souvlaki).
+
+| File | Purpose |
+| --- | --- |
+| `src/main.rs` | window UI, mini player, app state |
+| `src/audio.rs` | stream → decoder → speakers |
+| `src/meta.rs` | now-playing polling |
+| `src/stations.rs` | station list and stream URLs |
+| `src/menubar.rs` | menu bar icon, menu, Dock visibility |
+| `tools/make_icon.rs` | draws the app icon |
+| `bundle.sh` | builds the `.app` bundle |
+
+## Disclaimer
+
+Unofficial personal project, not affiliated with or endorsed by Radio France or FIP. Streams, metadata and cover art belong to Radio France and their respective owners.
