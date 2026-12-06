@@ -20,7 +20,7 @@ A small native macOS player for [FIP](https://www.radiofrance.fr/fip) and all of
 
 ## Download
 
-Grab `fipi-…-macos-universal.zip` from the [latest release](https://github.com/petroskon18/fip-player-mac/releases/latest), unzip it and move **fiπ.app** to Applications. It runs on Apple Silicon and Intel Macs (macOS 11+).
+Grab `fipi-…-macos-universal.dmg` from the [latest release](https://github.com/petroskon18/fip-player-mac/releases/latest), open it and drag **fiπ** onto the **Applications** shortcut. It runs on Apple Silicon and Intel Macs (macOS 11+).
 
 The app isn't notarized by Apple, so the first time macOS will say it can't be opened. Either right-click the app → **Open** → **Open**, or run:
 
@@ -33,7 +33,7 @@ xattr -dr com.apple.quarantine /Applications/fiπ.app
 Requires a Rust toolchain (edition 2024) on macOS.
 
 ```bash
-./bundle.sh                      # builds dist/fiπ.app (with icon)
+./bundle.sh                      # builds dist/fiπ.app and release/fipi-<version>-macos-universal.dmg
 mv "dist/fiπ.app" /Applications/
 ```
 
