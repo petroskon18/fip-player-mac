@@ -45,6 +45,19 @@ Or just run it: `cargo run --release --bin fip_player`.
 | `tools/make_icon.rs` | draws the app icon |
 | `bundle.sh` | builds the `.app` bundle |
 
+## License
+
+Licensed under either of
+
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
+- MIT license ([LICENSE-MIT](LICENSE-MIT))
+
+at your option.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this project by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
+
+The license covers this project's code only, not FIP/Radio France streams, metadata, cover art or names.
+
 ## Disclaimer
 
 Unofficial personal project, not affiliated with or endorsed by Radio France or FIP. Streams, metadata and cover art belong to Radio France and their respective owners.
