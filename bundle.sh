@@ -2,10 +2,22 @@
 # Builds "fiπ.app" in ./dist
 set -e
 cd "$(dirname "$0")"
-cargo build --release
+# Strip local paths (home folder, project folder) from the compiled binary.
+SEP=$'\x1f'
+export CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=$HOME/.cargo/registry/src=/cargo${SEP}--remap-path-prefix=$HOME/.cargo/git=/cargo-git${SEP}--remap-path-prefix=$HOME/.rustup=/rustup${SEP}--remap-path-prefix=$PWD=/build${SEP}--remap-path-prefix=$HOME=/home"
+
+# Universal binary (Apple Silicon + Intel) when the Intel target is installed.
+cargo build --release --bin fip_player --target aarch64-apple-darwin
+cargo build --release --bin make_icon
+BIN=target/aarch64-apple-darwin/release/fip_player
+if rustup target list --installed 2>/dev/null | grep -q x86_64-apple-darwin; then
+  cargo build --release --bin fip_player --target x86_64-apple-darwin
+  lipo -create -output target/fip_player-universal "$BIN" target/x86_64-apple-darwin/release/fip_player
+  BIN=target/fip_player-universal
+fi
 APP="dist/fiπ.app"
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp target/release/fip_player "$APP/Contents/MacOS/fip"
+cp "$BIN" "$APP/Contents/MacOS/fip"
 
 # icon
 TMP=$(mktemp -d); ./target/release/make_icon "$TMP/icon.png"

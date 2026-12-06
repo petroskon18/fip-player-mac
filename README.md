@@ -16,6 +16,16 @@ A small native macOS player for [FIP](https://www.radiofrance.fr/fip) and all of
 - Keyboard: <kbd>Space</kbd> play/pause · <kbd>←</kbd>/<kbd>→</kbd> change station · <kbd>↑</kbd>/<kbd>↓</kbd> volume
 - Remembers your station, volume and menu bar mode
 
+## Download
+
+Grab `fipi-…-macos-universal.zip` from the [latest release](https://github.com/petroskon18/fip-player-mac/releases/latest), unzip it and move **fiπ.app** to Applications. It runs on Apple Silicon and Intel Macs (macOS 11+).
+
+The app isn't notarized by Apple, so the first time macOS will say it can't be opened. Either right-click the app → **Open** → **Open**, or run:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/fiπ.app
+```
+
 ## Build
 
 Requires a Rust toolchain (edition 2024) on macOS.
