@@ -46,5 +46,11 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSApplicationCategoryType</key><string>public.app-category.music</string>
 </dict></plist>
 PLIST
+xattr -cr "$APP"
 codesign --force --deep -s - "$APP" 2>/dev/null || true
+# Release zip without AppleDouble (._) files, so any unzip tool keeps the signature intact.
+VERSION=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+mkdir -p release
+rm -f "release/fipi-$VERSION-macos-universal.zip"
+ditto -c -k --norsrc --noextattr --noqtn --keepParent "$APP" "release/fipi-$VERSION-macos-universal.zip"
 echo "Built $APP"
