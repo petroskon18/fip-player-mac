@@ -27,3 +27,7 @@ path = "tools/make_icon.rs"
 [[bin]]
 name = "fip_player"
 path = "src/main.rs"
+
+[[bin]]
+name = "make_dmg_bg"
+path = "tools/make_dmg_bg.rs"

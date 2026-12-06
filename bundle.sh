@@ -48,16 +48,23 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 PLIST
 xattr -cr "$APP"
 codesign --force --deep -s - "$APP" 2>/dev/null || true
-# Release disk image: the app plus an Applications shortcut for drag-and-drop install.
+# Release disk image: dark background with an arrow, app + Applications shortcut.
 VERSION=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
 DMG="release/fipi-$VERSION-macos-universal.dmg"
 mkdir -p release
 rm -f "$DMG"
-STAGE=$(mktemp -d)
-ditto --norsrc --noextattr --noqtn "$APP" "$STAGE/fiπ.app"
-ln -s /Applications "$STAGE/Applications"
-hdiutil create -volname "fiπ" -srcfolder "$STAGE" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG" >/dev/null
-rm -rf "$STAGE"
+cargo build --release --bin make_dmg_bg
+BGDIR=$(mktemp -d)
+./target/release/make_dmg_bg "$BGDIR/bg.png" 1
+./target/release/make_dmg_bg "$BGDIR/bg@2x.png" 2
+tiffutil -cathidpicheck "$BGDIR/bg.png" "$BGDIR/bg@2x.png" -out "$BGDIR/background.tiff" >/dev/null
+if [ ! -x target/dmgbuild-venv/bin/dmgbuild ]; then
+  python3 -m venv target/dmgbuild-venv
+  target/dmgbuild-venv/bin/pip install -q dmgbuild
+fi
+target/dmgbuild-venv/bin/dmgbuild -s tools/dmg_settings.py \
+  -D app="$APP" -D background="$BGDIR/background.tiff" "fiπ" "$DMG" >/dev/null
+rm -rf "$BGDIR"
 codesign --force -s - "$DMG" 2>/dev/null || true
 echo "Built $DMG"
 echo "Built $APP"
